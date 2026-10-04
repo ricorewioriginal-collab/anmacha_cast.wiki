@@ -1,27 +1,35 @@
 # Windows Installation
 
-Die aktuellen Downloads stehen unter [AirDeck Releases](https://github.com/ricorewioriginal-collab/airdeck/releases). Die README nennt den veröffentlichten Beta-Build. Funktionen im Entwicklungsbranch sind erst nach einem neuen Release im Installer enthalten.
+Die aktuellen Downloads stehen unter [Releases](https://github.com/ricorewioriginal-collab/anmacha_cast/releases/latest). Funktionen, die erst auf `main` entwickelt werden, sind erst nach dem nächsten Build im Installer enthalten.
 
-## Installer
+## Installer (`AnMaCha-Cast-Setup.exe`)
 
-1. `AirDeck-Setup.exe` starten und „nur für mich“ oder „für alle Benutzer“ wählen.
-2. Betriebsart und AirDeck-Port wählen. Standard ist der lokale Betrieb. LAN-Zugriff nur einschalten, wenn andere Geräte AirDeck erreichen sollen. Bei einer Installation für alle Benutzer kann der Installer eine Firewallregel für genau diesen TCP-Port im privaten Netzwerk setzen. Bei „nur für mich“ muss die Regel bei Bedarf selbst eingerichtet werden.
-3. Optional lokales Monitoring auswählen. Dafür wird die mitgelieferte ffmpeg-Komponente benötigt. AirDeck bereitet AirDeckCast-HLS für den ersten Sender vor; der Stream ist erst bei laufender Automation hörbar. Ein eigener Icecast-Dienst oder Port 8000 ist dafür nicht nötig.
-4. Optional einen Admin-Benutzer anlegen. Das Kennwort wird während der Installation in den AirDeck-Benutzerspeicher übernommen und gehasht. Ohne diese Auswahl kann der Admin im Studio-Setup angelegt werden.
-5. Einstellungen prüfen und installieren. Beim ersten Öffnen zeigt das Studio eine einmalige Einrichtungsübersicht.
+1. Setup starten und die Sprache wählen (Deutsch/English).
+2. Den **Haftungsausschluss** lesen und annehmen.
+3. **Installationsart** wählen: *Vollständig* (Studio, Server, Audio-Engine ffmpeg, Android-APK zum Verteilen), *Nur Studio* (Fernbedienung ohne Audio-Engine) oder *Benutzerdefiniert*. Außerdem „nur für mich“ (ohne Adminrechte) oder „für alle Benutzer“. Nur bei „für alle Benutzer“ trägt der Installer die Firewall-Freigabe selbst ein.
+4. Optionen: Desktop-Verknüpfung, **im Hintergrund bei der Anmeldung starten (24/7)**, **im Netzwerk erreichbar** (für die Android-App).
+5. Datenspeicher wählen: *nur lokal* (Standard), MySQL/MariaDB oder Firebase. Danach startet AnMaCha Cast.
 
-Der Installer prüft, ob der gewählte Port frei ist. Eine bestehende Datenbank oder Konfiguration erkennt er als Update/Reparatur: Sender, Benutzer und Streamziele werden dabei nicht neu eingerichtet. Vor Updates trotzdem ein Backup erstellen.
+AnMaCha Cast läuft ohne Konsolenfenster im Hintergrund. Im Infobereich der Taskleiste gibt es das Symbol mit **Studio öffnen**, **Protokoll anzeigen** und **AnMaCha Cast beenden**. Deinstallieren geht über *Einstellungen → Apps*; die Daten bleiben erhalten. Der Autostart beginnt erst nach der Benutzeranmeldung; für Betrieb ohne Anmeldung den Linux- oder Docker-Server nutzen.
 
-Der Windows-Autostart beginnt erst nach der Benutzeranmeldung. Der Installer richtet keinen Windows-Dienst für Betrieb ohne Anmeldung ein. Dafür die dokumentierte Linux-/Docker-Serverinstallation nutzen.
+### Warnung von Windows (SmartScreen)
+
+Programme ohne gekauftes Signaturzertifikat löst Windows eine Warnung aus. Auf **„Weitere Informationen“ → „Trotzdem ausführen“** klicken. Eine Signatur wird automatisch ergänzt, sobald ein Zertifikat hinterlegt ist.
 
 ## Portable-Version
 
-`AirDeck-Windows-Portable.zip` vollständig entpacken und `AirDeck.exe` aus dem entpackten Ordner starten. Auch hier führt das Studio bei Bedarf durch die Ersteinrichtung.
+`AnMaCha-Cast-Windows-Portable.zip` vollständig entpacken und `AnMaChaCast.exe` starten. Schließt du das Fenster, laufen Automation und Streams im Hintergrund weiter (Symbol im Infobereich). `AnMaChaCast-Headless.cmd` startet nur die Engine ohne Fenster. Musik, Einstellungen und verschlüsselte Passwörter liegen unter `%LOCALAPPDATA%\AnMaChaCast\data`.
+
+## Erster Test (5 Minuten)
+
+1. **Playlist / Archiv → „＋ Ordner“**: einen Musikordner hochladen oder Dateien ins Fenster ziehen.
+2. **Server-Automation 24/7 → Start** (oder **AUTO**); mit 🎧 hörst du mit, das Ausgabegerät steht unter **Audio & Geräte**.
+3. Für den Sendebetrieb unter **Stream & Encoder → ＋** Icecast, SHOUTcast oder laut.fm eintragen.
 
 ## Bei Problemen
 
-- „Port belegt“: Einen anderen freien Port wählen oder die Anwendung beenden, die ihn verwendet.
-- Kein Ton beim Monitoring: Prüfen, ob ffmpeg installiert, die Automation gestartet und ein abspielbarer Titel vorhanden ist.
-- Zugriff vom Handy fehlt: LAN-Bindung, privaten Netzwerktyp und Firewallregel für den gewählten AirDeck-Port prüfen.
+- **„Port belegt“:** anderen Port wählen (`set ANMACHA_CAST_PORT=8760`) oder die Anwendung beenden, die ihn verwendet.
+- **Kein Ton beim Monitoring:** Automation gestartet? Abspielbarer Titel vorhanden? Im Menü **⋯** „Programm über die Lautsprecher dieses PCs mithören“ aktivieren.
+- **Handy erreicht den PC nicht:** „Im Netzwerk erreichbar“ einschalten, AnMaCha Cast neu starten, privates Netzwerk und Firewall-Regel für den Port (Standard 8750) prüfen.
 
-Weitere technische Details: [Installationsdokumentation im Repository](https://github.com/ricorewioriginal-collab/airdeck/blob/AirDeck-Radio-Automation-%26-Broadcast/docs/architecture/INSTALLATION.md).
+Mehr dazu: [Installationsanleitung im Repository](https://github.com/ricorewioriginal-collab/anmacha_cast/blob/main/docs/INSTALLATION.md).
